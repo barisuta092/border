@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Border Inspector | 国境検問所</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=VT323&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="game-container">
+        <!-- Top Bar: Clock, Date, Score, Strikes -->
+        <header id="top-bar">
+            <div class="stat-group">
+                <span id="date-display">1982年11月23日</span>
+                <span id="clock-display">06:00</span>
+            </div>
+            <div class="stat-group center-title">
+                <h1>BORDER INSPECTOR</h1>
+            </div>
+            <div class="stat-group right-align">
+                <span id="score-display">クレジット: 0</span>
+                <span id="strikes-display">ペナルティ: 0/4</span>
+                <div id="faction-favor">
+                    <span title="政府の信頼" id="favor-gov">G: 50</span> |
+                    <span title="反乱軍の支持" id="favor-res">R: 50</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main id="workspace">
+            <!-- Night Overlay (Inside workspace to keep header clean) -->
+            <div id="night-overlay" class="hidden"></div>
+
+            <!-- Left Side: Entrant View -->
+            <section id="entrant-view">
+                <div class="booth-window">
+                    <div id="entrant-sprite" class="hidden">
+                        <div class="entrant-head"></div>
+                        <div class="entrant-body"></div>
+                    </div>
+                    <div id="shutter" class="shutter-closed">閉鎖中</div>
+                </div>
+
+                <div class="speaker-box">
+                    <p id="dialogue-text">「次の方！」</p>
+                </div>
+
+                <div class="actions">
+                    <button id="call-next-btn">次を呼ぶ</button>
+                    <button id="interrogate-btn" disabled>尋問</button>
+                    <button id="arrest-btn" class="hidden">拘束</button>
+                    <button id="end-duty-btn" class="hidden">勤務終了</button>
+                </div>
+
+                <!-- Tools Area (Scanner/Wanted) -->
+                <div id="tools-panel">
+                    <h3>ターミナル</h3>
+                    <button id="rulebook-btn">規則書</button>
+                    <button id="wanted-db-btn">指名手配リスト</button>
+                    <button id="scanner-btn">X線スキャナー</button>
+                    <button id="shop-btn">ショップ</button>
+                </div>
+
+                <div id="terminal-screen" class="hidden">
+                    <div id="terminal-content"></div>
+                    <button id="close-terminal-btn">閉じる</button>
+                </div>
+
+                <!-- Surveillance Sidebar (Drone/CCTV) -->
+                <div id="surveillance-panel">
+                    <h3>外部監視パネル</h3>
+                    <div id="cctv-view">
+                        <div class="monitor-label">CCTV - 列の監視</div>
+                        <div id="cctv-screen">
+                            <div id="queue-shadows"></div>
+                        </div>
+                    </div>
+                    <div id="drone-view">
+                        <div class="monitor-label">DRONE - 境界監視</div>
+                        <div id="drone-screen">
+                            <div id="fence-line"></div>
+                            <div id="fence-alert" class="hidden">警戒：侵入者</div>
+                        </div>
+                        <button id="alert-guards-btn" class="hidden">警備隊を派遣</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Side: Desk (Drag & Drop Area) -->
+            <section id="desk-view">
+                <div id="desk-surface">
+                    <!-- Documents will be appended here -->
+                    <div id="comparison-feedback" class="hidden"></div>
+                </div>
+
+                <!-- Weight Scale / Submission Tray -->
+                <div id="tray-area">
+                    <div class="tray-label">返却トレイ</div>
+                    <div id="action-stamps" class="hidden">
+                        <button id="stamp-pass" class="stamp-btn pass">入国許可</button>
+                        <button id="stamp-reject" class="stamp-btn reject">入国拒否</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Overlays -->
+        <div id="end-day-screen" class="overlay hidden">
+            <div class="overlay-content">
+                <h2>第 <span id="end-day-number">1</span> 日 終了</h2>
+                <div class="summary-stats">
+                    <p>審査人数: <span id="summary-processed">0</span></p>
+                    <p>正解数: <span id="summary-correct">0</span></p>
+                    <p>罰金額: <span id="summary-penalties">0</span></p>
+                    <hr>
+                    <h3>貯蓄額: <span id="summary-savings">0</span>c</h3>
+                    <h3>生活費: <span id="summary-rent">-20</span>c</h3>
+                    <h3>合計残高: <span id="summary-total">0</span>c</h3>
+                </div>
+                <button id="next-day-btn">次の任務へ</button>
+            </div>
+        </div>
+
+        <div id="start-screen" class="overlay">
+            <div class="overlay-content start-menu">
+                <h1>BORDER INSPECTOR</h1>
+                <p>新共和国に栄光あれ。</p>
+                <button id="start-game-btn">任務開始</button>
+                <button id="reset-save-btn">データをリセット</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load as normal scripts to avoid local CORS module issues -->
+    <script src="js/game-all.js"></script>
+</body>
+
+</html>
